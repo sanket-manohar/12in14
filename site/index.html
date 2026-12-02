@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12in14 · Get through Google Play's 12-tester rule</title>
+<meta name="description" content="Free tool for Android developers: recruit 12 testers, keep them for 14 days, and know exactly when you can apply for production on Google Play. Your data stays in your own Google account.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<script src="js/guard.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{padding-block:56px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:52ch;margin:18px 0 24px}
+.demo-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px -30px rgba(14,60,40,.35)}
+.demo-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.demo-card .top b{font-family:var(--display);font-size:18px}
+.demo-card .rule{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bigcount{font-family:var(--display);font-size:44px;font-weight:700;line-height:1}
+.bigcount span{font-size:20px;color:var(--muted)}
+.sect{display:flex;flex-direction:column;gap:16px;padding-block:28px}
+.sect h2{font-size:28px}
+.sect > p{color:var(--muted);margin:0;max-width:62ch}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who .panel h3{font-size:17px;margin-bottom:8px}
+.who ul{margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:10px 0 0}
+.cta{background:var(--accent);color:var(--accent-fg);border-radius:14px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h2{font-size:24px}
+.cta .btn{background:var(--accent-fg);color:var(--accent);border-color:var(--accent-fg)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}.who{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.35 12.86A10.5 10.5 0 1 1 18.79 6.53" stroke="var(--accent-fg)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10.4 16.8l3.9 3.9 10.6-12.2" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>12<span class="brand-in">in</span>14</b></a>
+  <nav><a href="setup.html">Setup</a><a href="dashboard.html#demo">Demo</a><a href="12in14-User-Manual.pdf">Manual</a><a href="dashboard.html">Dashboard</a></nav>
+</div></header>
+
+<main class="page" style="gap:8px">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">For new Google Play developer accounts</div>
+      <h1>Get your app past the <em>12 testers, 14 days</em> rule</h1>
+      <p class="lead">Google Play won't publish a new personal developer's app until 12 testers stay in a closed test for 14 days in a row. 12in14 gives your testers one link to join, check in daily and send feedback, and tells you the exact day you can apply.</p>
+      <div class="row"><a class="btn primary big" href="setup.html">Set it up free</a><a class="btn big" href="dashboard.html#demo">Try the demo</a></div>
+      <p style="color:var(--faint);font-size:13px;margin-top:14px">No sign-up. No server. Your data stays in a Google Sheet in your own account.</p>
+    </div>
+    <div class="demo-card" aria-label="Example progress">
+      <div class="top"><b>Budget Buddy</b><span class="rule">closed test</span></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><div class="bigcount">9<span>/12 testers</span></div><span class="pill warn">3 more needed</span></div>
+      <div class="strips" id="heroStrips"></div>
+      <div class="legend"><span><i></i>Day in the test</span><span><i class="ck"></i>Checked in</span></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <h2>One link for testers. One dashboard for you.</h2>
+    <div class="who">
+      <div class="panel"><h3>Your testers get</h3><ul>
+        <li>A join page with every step: Google Group, opt-in, install</li>
+        <li>Their own "Day 6 of 14" streak</li>
+        <li>A one-tap daily check-in</li>
+        <li>A place to report bugs and ideas</li>
+        <li>Calendar reminders and daily emails</li>
+      </ul></div>
+      <div class="panel"><h3>You get</h3><ul>
+        <li>A live count toward 12, and your earliest apply date</li>
+        <li>A 14-square streak for every tester</li>
+        <li>Who to nudge today, with the message written</li>
+        <li>A QR code and invite message to share</li>
+        <li>A daily email update, and drafts for Google's production questions</li>
+      </ul></div>
+      <div class="panel"><h3>Nobody else gets</h3><ul>
+        <li>Your data. It lives in a Google Sheet you own.</li>
+        <li>Emails go out from your own Gmail.</li>
+        <li>No account on this site, no tracking, no ads.</li>
+        <li>Stop any time and the Sheet stays yours.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <h2>How it works</h2>
+    <div class="steps" style="gap:10px">
+      <div class="li"><span class="pill plain">1</span><div class="t"><b>Copy the 12in14 Sheet into your Google account</b><div>About 3 minutes, once. Click "Make my copy", then "Set up", then "Deploy".</div></div></div>
+      <div class="li"><span class="pill plain">2</span><div class="t"><b>Add your app and share the join link or QR code</b><div>Testers sign up, follow the steps to opt in on Google Play, and get their own page.</div></div></div>
+      <div class="li"><span class="pill plain">3</span><div class="t"><b>Watch 12 rows fill up over 14 days</b><div>Testers check in each day. You see who's quiet, read feedback, and get told when you can apply.</div></div></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does this connect to Play Console?</summary><p>No. Google doesn't let any outside tool see who opted in to your test. Testers tell 12in14 themselves, and you can confirm each one against the tester count in Play Console. That's still far easier than tracking it in your head or a spreadsheet.</p></details>
+      <details><summary>How is it secured?</summary><p>There's no central database to leak. Each developer's data stays in their own Google Sheet. The dashboard needs both a connection code and a password, and the password never leaves your device: every request is signed with a key made from it, expires after 10 minutes and only works once. Each new device also needs a 6-digit code from your email or an authenticator app. All keys and links use 256-bit random secrets, which stay strong even against future quantum computers. You get an email when a new device signs in.</p></details>
+      <details><summary>What if I forget my dashboard password?</summary><p>Open your Sheet, click <b>12in14</b> in the menu, then <b>Change dashboard password</b>, and choose a new one. You don't need the old password, because only the owner of the Google account can open that menu. Your testers, check-ins and feedback stay as they are, testers' links keep working, and every device signs in again with the new password.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. The website is static, and everything else runs in your own Google account on Google's free quotas. A personal Gmail account can send about 100 emails a day, which is plenty for one test.</p></details>
+      <details><summary>Do testers need an account?</summary><p>No. They open the join link, enter their name and the Gmail on their phone, and get a personal page. Nothing else to install.</p></details>
+      <details><summary>Is the 12-tester rule still in force?</summary><p>Yes, for personal developer accounts created after 13 November 2023: at least 12 testers opted in to a closed test for at least 14 days in a row. Check <a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">Google's help page</a> for the latest.</p></details>
+    </div>
+  </section>
+
+  <section class="cta"><div><h2>Ready for your 14 days?</h2><p style="margin:6px 0 0;opacity:.9">Setup takes about three minutes.</p></div><a class="btn big" href="setup.html">Start setup</a></section>
+</main>
+<footer><div class="in"><span>12in14 by <a href="https://sanketmanohar.com" rel="noopener">Sanket Santosh Vidya Manohar</a>. Free and open source on <a href="https://github.com/sanket-manohar/12in14" rel="noopener">GitHub</a>. Not affiliated with Google. Google Play is a trademark of Google LLC.</span><span><a href="12in14-User-Manual.pdf">User manual (PDF)</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html#risks">Risks</a></span></div></footer>
+<script src="js/common.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

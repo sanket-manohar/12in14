@@ -1,0 +1,8 @@
+Fonts in this folder are subsets of:
+- Bricolage Grotesque, by Mathieu Triay (github.com/ateliertriay/bricolage)
+- Inter, by Rasmus Andersson (github.com/rsms/inter)
+- JetBrains Mono, by JetBrains (github.com/JetBrains/JetBrainsMono)
+
+All are licensed under the SIL Open Font License, Version 1.1.
+Full text: https://openfontlicense.org/open-font-license-official-text/
+They were downloaded from Google Fonts and are served unchanged.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join the test · 12in14</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="js/guard.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tester{max-width:560px;margin:0 auto;padding-block:20px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.apphead{background:var(--accent);color:var(--accent-fg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.apphead .eyebrow{color:var(--accent-fg);opacity:.85}
+.apphead h1{font-size:26px;line-height:1.15}
+.apphead p{margin:0;opacity:.92}
+.jsteps{display:flex;flex-direction:column;gap:12px}
+.jstep{display:flex;gap:12px;align-items:flex-start}
+.jstep .n{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--good);font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.jstep .n.ok{background:var(--accent);color:var(--accent-fg)}
+.jstep .t{flex:1;min-width:0}
+.jstep .t b{display:block}
+.jstep .t span{color:var(--muted);font-size:13px}
+.jstep .t .btn{margin-top:6px}
+.daybig{display:flex;align-items:baseline;gap:8px}
+.daybig b{font-family:var(--display);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.daybig span{color:var(--muted)}
+.cells.big .cell{height:24px;border-radius:5px}
+.cells.big .cell.ck::after{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.checkin{width:100%;padding:14px;font-size:16px;border-radius:10px}
+.fbtype{display:flex;gap:6px;flex-wrap:wrap}
+.fbtype label{border:1px solid var(--line-strong);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px}
+.fbtype input{position:absolute;opacity:0;pointer-events:none}
+.fbtype input:checked + span{font-weight:600}
+.fbtype label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.fbtype label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.myfb{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.myfb div{background:var(--sunk);border-radius:6px;padding:8px 10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:12.5px;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="tester" id="root"><div class="empty"><div class="spinner" aria-label="Loading"></div></div></div>
+<p class="small" style="text-align:center;padding-bottom:8px" id="langFoot"></p>
+<p class="small" style="text-align:center;padding-bottom:24px"><a href="index.html">12in14</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+<dialog id="dlg"><form class="dlg" id="dlgForm" method="dialog"></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="js/core.js"></script>
+<script src="js/common.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/join.js"></script>
+</body>
+</html>

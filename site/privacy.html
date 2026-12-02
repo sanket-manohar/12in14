@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy policy · 12in14</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<script src="js/guard.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>.prose{max-width:66ch}.prose h2{font-size:20px;margin-top:26px}.prose p,.prose li{color:var(--muted);font-size:15px}.prose b{color:var(--fg)}</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.35 12.86A10.5 10.5 0 1 1 18.79 6.53" stroke="var(--accent-fg)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10.4 16.8l3.9 3.9 10.6-12.2" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>12<span class="brand-in">in</span>14</b></a>
+  <nav><a href="terms.html">Terms</a></nav>
+</div></header>
+<main class="page"><article class="prose">
+  <h1 style="font-size:32px">Privacy policy</h1>
+  <p>Last updated 2 December 2026 (version 2.1). See also the <a href="terms.html">Terms of use, disclaimer and risks</a>.</p>
+
+  <h2>The short version</h2>
+  <p>12in14 is made by Sanket Santosh Vidya Manohar ("the author", "we"). It has no server and no database of its own. <b>We don't collect, store or see anyone's data.</b> Everything you enter goes to a Google Sheet owned by the developer who runs the test, or stays in your own browser.</p>
+
+  <h2>Who is responsible for your data</h2>
+  <ul>
+    <li><b>Testers:</b> the developer who invited you controls your data in their Google Sheet. They are the data controller (data fiduciary under India's DPDP Act). Contact them for anything about it.</li>
+    <li><b>Developers:</b> you control your Sheet and your testers' data, inside your own Google account.</li>
+    <li><b>Google</b> stores the Sheet and sends the emails, under Google's own privacy policy.</li>
+    <li>This policy covers the official website at sanket-manohar.github.io/12in14. Copies hosted by others are their responsibility.</li>
+  </ul>
+
+  <h2>If you are a tester</h2>
+  <ul>
+    <li><b>Saved in the developer's Sheet:</b> your name, email address, opt-in date, check-in dates, any feedback you send and, if your browser shares it, your phone model.</li>
+    <li><b>Why:</b> to run the closed test, track your 14 days, and send you your link and reminders.</li>
+    <li><b>Emails:</b> a welcome email with your personal link and, if reminders are on, a daily reminder during the test. You can turn reminders off on your page.</li>
+    <li><b>Waiting list:</b> if the test is full, you're saved as "waiting" and emailed when a place opens.</li>
+    <li><b>New link:</b> "Make a new link" replaces your personal link. The old one stops working at once.</li>
+    <li><b>Delete:</b> remove your name, email, check-ins and feedback from the Sheet at any time from your page. Copies the developer made, and Google Play's own records, are outside 12in14.</li>
+  </ul>
+
+  <h2>If you are a developer</h2>
+  <ul>
+    <li>Your tester data lives in a Google Sheet in your account. Export or delete it at any time.</li>
+    <li>Your dashboard password is never sent or stored. The Sheet keeps only a derived key (PBKDF2-SHA256, 600,000 rounds) and a random salt.</li>
+    <li><b>Device records:</b> the Security tab lists devices that tried to sign in: a random device ID, browser and system name, first and last sign-in, and the IP address and location the browser reported. It's used to decide which devices need a code and to alert you.</li>
+    <li><b>Sign-in log:</b> each sign-in (success or failure) and each change made from the dashboard: time, result, device, time zone, and browser-reported IP address and approximate location. The last 2,000 entries are kept.</li>
+    <li><b>Two-step sign-in:</b> email codes stay in your script's temporary cache for 10 minutes. An authenticator secret is stored only in your script's settings and your authenticator app.</li>
+  </ul>
+
+  <h2>What's stored in your browser</h2>
+  <p>12in14 uses your browser's local storage, not cookies. Nothing in it is sent to us.</p>
+  <ul>
+    <li><b>Testers:</b> your personal link for each test, and your language choice.</li>
+    <li><b>Developers:</b> your Sheet address and connection code, encrypted (AES-256-GCM) with a key made from your password, and a random device ID.</li>
+    <li><b>"Keep me signed in"</b> (off unless you turn it on): a signing key that can't be copied out of the browser, kept up to 7 days. <a href="terms.html#remember">Read about the risk.</a></li>
+    <li><b>Demo mode:</b> example data, only in your browser.</li>
+    <li>"Sign out", "Forget this Sheet" or clearing your browser data removes these.</li>
+  </ul>
+
+  <h2>Services this website uses</h2>
+  <ul>
+    <li><b>GitHub Pages</b> hosts the website and may log basic request data such as IP addresses, like any web host.</li>
+    <li><b>Google Apps Script</b> runs the developer's Sheet. Your browser talks to it directly.</li>
+    <li><b>GeoJS</b> (get.geojs.io): only on the developer dashboard, only when signing in, your browser asks GeoJS for your IP address and approximate location for your own sign-in log. GeoJS sees your IP address. Tester pages never use it.</li>
+    <li>Fonts and scripts are served from this website. No analytics, ads, cookies or tracking. We don't sell or share data, because we don't have any.</li>
+    <li>These services may process data outside your country, under their own policies.</li>
+  </ul>
+
+  <h2 id="retention">How long data is kept</h2>
+  <ul>
+    <li><b>Tester data:</b> deleted automatically after 180 days with no activity in that test, unless the developer set a different period. Testers can delete it sooner.</li>
+    <li><b>Sign-in log:</b> the last 2,000 entries.</li>
+    <li><b>Sign-in codes:</b> 10 minutes. Rate-limit counters: up to 1 hour.</li>
+    <li><b>Browser storage:</b> until you sign out or clear it, or 7 days for "Keep me signed in".</li>
+    <li>Google Sheets' version history may keep older copies in the developer's account.</li>
+  </ul>
+
+  <h2>Legal basis</h2>
+  <p>The developer running the test needs a lawful reason to use testers' data. For testers, that is your consent, given when you join, which you can withdraw by deleting your data. Sign-in records protect the developer's account, which is a legitimate interest (GDPR) or a legitimate use (DPDP Act).</p>
+
+  <h2>Your rights</h2>
+  <p>Depending on where you live, for example under the GDPR in the EU and UK or India's DPDP Act 2023, you may have the right to access, correct, delete or get a copy of your data, to withdraw consent, and to complain to a data protection authority. Testers can delete their own data from their page. For anything else, contact the developer who invited you, because only they can open their Sheet.</p>
+
+  <h2>Children</h2>
+  <p>12in14 is for people aged 18 or over. Developers must not invite anyone under 18.</p>
+
+  <h2>Google Play</h2>
+  <p>12in14 is not affiliated with Google. Joining a test on Google Play is between you and Google, under Google's privacy policy.</p>
+
+  <h2>Changes and contact</h2>
+  <p>We may update this policy. The date at the top shows the current version. Questions about this policy: open an issue at <a href="https://github.com/sanket-manohar/12in14/issues" rel="noopener">github.com/sanket-manohar/12in14/issues</a> (don't post personal data there) or use <a href="https://sanketmanohar.com" rel="noopener">sanketmanohar.com</a>. Questions about your data in a test: contact the developer who invited you.</p>
+</article></main>
+<footer><div class="in"><span>12in14 by <a href="https://sanketmanohar.com" rel="noopener">Sanket Santosh Vidya Manohar</a>. Free and open source on <a href="https://github.com/sanket-manohar/12in14" rel="noopener">GitHub</a>. Not affiliated with Google. Google Play is a trademark of Google LLC.</span><span><a href="12in14-User-Manual.pdf">User manual (PDF)</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html#risks">Risks</a></span></div></footer>
+</body>
+</html>

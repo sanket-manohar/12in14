@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Setup guide · 12in14</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="js/guard.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.guide{display:flex;flex-direction:column;gap:14px;counter-reset:g}
+.g{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.g .num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-family:var(--display);font-weight:700;display:grid;place-items:center}
+.g h3{font-size:17px;margin-bottom:6px}
+.g p,.g li{color:var(--muted);margin:0}
+.g ol,.g ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.g b,.g kbd{color:var(--fg)}
+kbd{white-space:nowrap;font-family:var(--mono);font-size:12px;background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+#codeArea{width:100%;height:160px;font-family:var(--mono);font-size:11.5px;border:1px solid var(--line-strong);border-radius:6px;padding:10px;background:var(--sunk);resize:vertical}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.35 12.86A10.5 10.5 0 1 1 18.79 6.53" stroke="var(--accent-fg)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10.4 16.8l3.9 3.9 10.6-12.2" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>12<span class="brand-in">in</span>14</b></a>
+  <nav><a href="dashboard.html#demo">Demo</a><a href="12in14-User-Manual.pdf">Manual</a><a href="dashboard.html">Dashboard</a></nav>
+</div></header>
+<main class="page narrow" style="max-width:780px">
+  <div><div class="eyebrow">Setup guide · about 3 minutes, once</div><h1 style="font-size:34px;margin-top:6px">Get your own 12in14 Sheet</h1>
+  <p style="color:var(--muted);margin:10px 0 0;max-width:62ch">You'll copy a ready-made Google Sheet into your account. It stores your testers and sends your reminder emails. Nothing is stored anywhere else, and one Sheet covers all your apps.</p></div>
+
+  <div class="guide">
+    <div class="g"><span class="num">1</span><div><h3>Make your copy</h3><p>Use the Google account you want reminder emails to come from. Click the button, then <kbd>Make a copy</kbd>.</p>
+      <div class="row" style="margin-top:10px"><a class="btn primary big" id="tplBtn" href="#" target="_blank" rel="noopener">Make my copy</a></div>
+      <p id="tplMissing" class="note" style="margin-top:10px" hidden>The template link isn't set up on this site yet. Use "Set up by hand" below.</p></div></div>
+
+    <div class="g"><span class="num">2</span><div><h3>Click "Set up" and allow access</h3>
+      <ol><li>In your copy, open the <kbd>12in14</kbd> menu at the top. It can take a few seconds to appear. Click <kbd>Set up / open my dashboard</kbd>.</li>
+      <li>Google asks for permission. Choose your account.</li>
+      <li>You'll see "Google hasn't verified this app". That's expected, because it's your own copy of the script. Click <kbd>Advanced</kbd>, then <kbd>Go to 12in14 (unsafe)</kbd>, then <kbd>Allow</kbd>.</li>
+      <li>Click the menu item once more if the setup window didn't open.</li></ol>
+      <p style="margin-top:8px">The script can edit only this Sheet, send email as you (welcome emails, reminders and your daily update), and run once a day. It can't read your other files or emails.</p></div></div>
+
+    <div class="g"><span class="num">3</span><div><h3>Deploy, choose a password, open your dashboard</h3>
+      <p>The setup window walks you through it:</p>
+      <ol><li><kbd>Extensions</kbd>, then <kbd>Apps Script</kbd>, then <kbd>Deploy</kbd>, then <kbd>New deployment</kbd>.</li>
+      <li>Type: <kbd>Web app</kbd>. <b>Execute as: Me</b>. <b>Who has access: Anyone</b>. Click <kbd>Deploy</kbd>.</li>
+      <li>Back in the Sheet, click <kbd>I have deployed it</kbd>.</li>
+      <li>Choose a <b>dashboard password</b> (10+ characters). Then click <kbd>Open my dashboard</kbd>, sign in, and enter the 6-digit code we email you. That's it.</li></ol>
+      <p style="margin-top:8px">"Anyone" lets your testers' join page reach your Sheet without signing in. They can only sign up, check in and send feedback, and only with your join link. Google doesn't let a script publish itself, which is why this one click is yours.</p></div></div>
+  </div>
+
+  <details class="panel"><summary style="cursor:pointer;font-weight:600">Set up by hand instead (paste the code)</summary>
+    <ol style="color:var(--muted);display:flex;flex-direction:column;gap:6px;padding-left:20px">
+      <li>Open a new Sheet: <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>.</li>
+      <li><kbd>Extensions</kbd>, then <kbd>Apps Script</kbd>. Delete what's there, paste the code below, and save.</li>
+      <li>Reload the Sheet, then follow steps 2 and 3 above.</li>
+    </ol>
+    <div class="row" style="margin-top:10px"><button class="btn" id="copyCode" disabled>Copy the code</button><span id="codeInfo" style="color:var(--faint);font-size:12.5px">Loading…</span></div>
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted)">Show the code</summary><textarea id="codeArea" readonly aria-label="12in14 script"></textarea></details>
+  </details>
+
+  <div class="panel"><h3>Already set up?</h3><p class="sub" style="margin:0">Open your Sheet and use <kbd>12in14</kbd>, then <kbd>Set up / open my dashboard</kbd>. It opens your dashboard and shows your connection code for other devices. You need the code <b>and</b> your password to sign in, plus a 6-digit code (emailed to you, or from an authenticator app) the first time on each device. A leaked code alone is useless. If you think it leaked anyway, use <kbd>Make a new admin key</kbd>, which signs out every device. <b>Forgot your password?</b> Use <kbd>Change dashboard password</kbd> in the same menu. You don't need the old one, and none of your data or testers' links change.</p></div>
+  <div class="panel" id="update"><h3>Updating to a new version</h3>
+    <p class="sub">The latest version is <b id="verNow">–</b>. Your dashboard tells you when your Sheet is behind. Updating takes about a minute and keeps all your data, links and settings.</p>
+    <ol style="color:var(--muted);display:flex;flex-direction:column;gap:6px;padding-left:20px;margin:0">
+      <li>Copy the new code with <kbd>Copy the code</kbd> in "Set up by hand" above.</li>
+      <li>In your Sheet: <kbd>Extensions</kbd>, then <kbd>Apps Script</kbd>. Select everything in the code, paste the new code over it, and save.</li>
+      <li><kbd>Deploy</kbd>, then <kbd>Manage deployments</kbd>, the pencil icon, <b>Version: New version</b>, then <kbd>Deploy</kbd>. The web app address stays the same.</li>
+    </ol></div>
+  <div class="panel" id="verify"><h3>Check that your script is genuine</h3>
+    <p class="sub">Every release has a fingerprint (SHA-256). If your Sheet's code matches it, nobody has changed it. Paste the code from your Apps Script editor below. It's checked in this browser and isn't sent anywhere.</p>
+    <p class="small" style="margin:0 0 8px">Official fingerprint for version <span id="verFp">–</span>:<br><code id="fpNow" style="font-family:var(--mono);font-size:12px;word-break:break-all">–</code></p>
+    <textarea id="checkArea" aria-label="Paste your script here" placeholder="Paste the whole script from Apps Script here" style="width:100%;min-height:90px;font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);border-radius:6px;padding:8px;background:var(--surface);color:var(--fg)"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="checkBtn" type="button">Check my script</button><span id="checkOut" role="status" style="font-size:13px"></span></div></div>
+  <div class="panel"><h3>Limits to know</h3><p class="sub" style="margin:0">A personal Gmail account can send about 100 emails a day from scripts, which covers a typical test. Testers can always use their calendar reminder instead. Google Workspace accounts get more.</p></div>
+</main>
+<footer><div class="in"><span>By setting up 12in14 you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>. 12in14 by <a href="https://sanketmanohar.com" rel="noopener">Sanket Santosh Vidya Manohar</a>. Free and open source on <a href="https://github.com/sanket-manohar/12in14" rel="noopener">GitHub</a>. Not affiliated with Google. Google Play is a trademark of Google LLC.</span><span><a href="12in14-User-Manual.pdf">User manual (PDF)</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html#risks">Risks</a></span></div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/setup.js"></script>
+</body>
+</html>
