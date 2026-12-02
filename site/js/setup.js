@@ -3,13 +3,14 @@
   var U = window.U, cfg = window.TT_CONFIG || {}, code = '';
   var tpl = document.getElementById('tplBtn');
   if (/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(cfg.templateUrl || '')) tpl.href = cfg.templateUrl;
-  else { tpl.hidden = true; document.getElementById('tplMissing').hidden = false; var d = document.querySelector('details.panel'); if (d) d.open = true; }
+  else { document.getElementById('tplOn').hidden = true; document.getElementById('tplOff').hidden = false; var d = document.querySelector('details.panel summary'); if (d) d.textContent = 'The 12in14 code'; var ol = document.querySelector('details.panel > ol'); if (ol) ol.hidden = true; }
   var btn = document.getElementById('copyCode'), info = document.getElementById('codeInfo'), area = document.getElementById('codeArea');
   fetch('apps-script/Code.gs', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (t) {
-    code = t; area.value = t; btn.disabled = false;
+    code = t; area.value = t; btn.disabled = false; var b2 = document.getElementById('copyCode2'); if (b2) b2.disabled = false;
     info.textContent = Math.round(t.length / 1024) + ' KB · ' + t.split('\n').length + ' lines';
   }).catch(function () { info.textContent = 'Couldn\'t load the code. Reload the page.'; });
   btn.addEventListener('click', function () { if (code) U.copy(code, 'Code'); });
+  var b2 = document.getElementById('copyCode2'); if (b2) b2.addEventListener('click', function () { if (code) U.copy(code, 'Code'); });
 
   // genuine-code check: SHA-256 of the pasted script, compared with this release's fingerprint
   var fp = cfg.codeHash || '', ver = cfg.latestVersion || '';

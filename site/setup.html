@@ -27,15 +27,19 @@ kbd{white-space:nowrap;font-family:var(--mono);font-size:12px;background:var(--s
 </div></header>
 <main class="page narrow" style="max-width:780px">
   <div><div class="eyebrow">Setup guide · about 3 minutes, once</div><h1 style="font-size:34px;margin-top:6px">Get your own 12in14 Sheet</h1>
-  <p style="color:var(--muted);margin:10px 0 0;max-width:62ch">You'll copy a ready-made Google Sheet into your account. It stores your testers and sends your reminder emails. Nothing is stored anywhere else, and one Sheet covers all your apps.</p></div>
+  <p style="color:var(--muted);margin:10px 0 0;max-width:62ch">You'll set up a Google Sheet in your own account. It stores your testers and sends your reminder emails. Nothing is stored anywhere else, and one Sheet covers all your apps.</p></div>
 
   <div class="guide">
-    <div class="g"><span class="num">1</span><div><h3>Make your copy</h3><p>Use the Google account you want reminder emails to come from. Click the button, then <kbd>Make a copy</kbd>.</p>
-      <div class="row" style="margin-top:10px"><a class="btn primary big" id="tplBtn" href="#" target="_blank" rel="noopener">Make my copy</a></div>
-      <p id="tplMissing" class="note" style="margin-top:10px" hidden>The template link isn't set up on this site yet. Use "Set up by hand" below.</p></div></div>
+    <div class="g"><span class="num">1</span><div id="tplOn"><h3>Make your copy</h3><p>Use the Google account you want reminder emails to come from. Click the button, then <kbd>Make a copy</kbd>.</p>
+      <div class="row" style="margin-top:10px"><a class="btn primary big" id="tplBtn" href="#" target="_blank" rel="noopener">Make my copy</a></div></div>
+      <div id="tplOff" hidden><h3>Create your Sheet</h3><p>Use the Google account you want reminder emails to come from.</p>
+      <ol><li>Open a new Google Sheet with the button below.</li>
+      <li>In the Sheet, open <kbd>Extensions</kbd>, then <kbd>Apps Script</kbd>. Delete what's there, paste the 12in14 code (the <kbd>Copy the code</kbd> button copies it), and save.</li>
+      <li>Go back to the Sheet and reload it.</li></ol>
+      <div class="row" style="margin-top:10px"><a class="btn primary big" href="https://sheets.new" target="_blank" rel="noopener">Open a new Sheet</a><button class="btn big" id="copyCode2" disabled>Copy the code</button></div></div></div>
 
     <div class="g"><span class="num">2</span><div><h3>Click "Set up" and allow access</h3>
-      <ol><li>In your copy, open the <kbd>12in14</kbd> menu at the top. It can take a few seconds to appear. Click <kbd>Set up / open my dashboard</kbd>.</li>
+      <ol><li>In your Sheet, open the <kbd>12in14</kbd> menu at the top. It can take a few seconds to appear. Click <kbd>Set up / open my dashboard</kbd>.</li>
       <li>Google asks for permission. Choose your account.</li>
       <li>You'll see "Google hasn't verified this app". That's expected, because it's your own copy of the script. Click <kbd>Advanced</kbd>, then <kbd>Go to 12in14 (unsafe)</kbd>, then <kbd>Allow</kbd>.</li>
       <li>Click the menu item once more if the setup window didn't open.</li></ol>
