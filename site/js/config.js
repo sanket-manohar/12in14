@@ -3,6 +3,6 @@ window.TT_CONFIG = {
   "siteUrl": "https://sanket-manohar.github.io/12in14",
   "templateUrl": "",
   "latestVersion": "2.0.0",
-  "codeHash": "a9820757901513c3b2d85fc61aff3cc6d1f457bcceb9a6ea292d36745e434c2c",
-  "codeBytes": 144211
+  "codeHash": "82457ba9bd75ea6146cb308649e6cadc2761762d1654f5c84344388c22cc0c51",
+  "codeBytes": 144179
 };

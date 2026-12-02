@@ -18,7 +18,7 @@
 - `backend/core.js`: all the business logic (actions, validation, 14-day maths, emails). Pure JS, no storage of its own.
 - `backend/sheets.gs`: Apps Script glue (Sheet storage, `doPost`, setup, daily trigger, menu).
 - `backend/Code.gs`: **generated** by `node tools/build.js` (core + glue + your site URL). This is the one file developers paste into their Sheet. A copy is served at `site/apps-script/Code.gs` for the setup page.
-- `site/`: the static website. `site/js/core.js` is a copy of the core used for **demo mode**, which runs entirely in the browser with example data (`dashboard.html#demo`).
+- `site/`: the static website.
 
 ## Creating the master template (once, by the site owner)
 
@@ -39,8 +39,8 @@ Never run `setup` in the master template, and don't deploy it. Even if you do, e
 node tools/build.js          # rebuild Code.gs and site/js/core.js after editing backend/
 node tests/core.test.js      # business logic
 node tests/gas.test.js       # Code.gs against a fake Apps Script environment
-cd site && python3 -m http.server 8765   # then open http://localhost:8765/dashboard.html#demo
-node tests/e2e.js /tmp       # browser test of demo mode (needs the server above and Playwright)
+cd site && python3 -m http.server 8765   # then open http://localhost:8765/
+node tests/e2e.js /tmp       # browser test of the full flow against a simulated Google backend (needs the server above and Playwright)
 node tests/e2e-secure.js     # browser test of real sign-in against a simulated Google backend
 ```
 

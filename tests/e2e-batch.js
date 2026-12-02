@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const assert = require('assert');
 const fs = require('fs');
 const { makeEnv, approve, signer } = require('./gas-env');
+const { sheet, wire, signIn } = require('./e2e-helpers');
 const out = process.argv[2] || '/tmp';
 const base = 'http://localhost:8765/';
 (async () => {
@@ -29,21 +30,28 @@ const base = 'http://localhost:8765/';
   {
     const p = await b.newPage();
     // any frame counts, so a page on the same test server is enough to stand in for another site
-    await p.route(base + '__frame-test.html', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<iframe id="f" src="' + base + 'dashboard.html#demo" width="800" height="600"></iframe>' }));
+    await p.route(base + '__frame-test.html', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<iframe id="f" src="' + base + 'dashboard.html" width="800" height="600"></iframe>' }));
     await p.goto(base + '__frame-test.html'); await p.waitForTimeout(1500);
     const txt = await p.frames()[1].evaluate(() => document.body.innerText);
     console.log('framed:', txt.trim().split('\n')[0]); assert.ok(/can't be shown inside another site/.test(txt));
     await p.close();
   }
 
-  // 3. demo dashboard: share links, waiting list, report
+  // 3. dashboard: share links, waiting list, report
   {
-    const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); p.on('pageerror', e => errs.push('demo: ' + e.message));
-    await p.goto(base + 'dashboard.html#demo'); await p.waitForSelector('.head h1');
-    await p.click('[data-tab=invite]');
+    const env = sheet();
+    const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }); await wire(ctx, env);
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push('dash: ' + e.message));
+    await signIn(p, env, { remember: true });
+    await p.click('[data-act=newapp] >> nth=0'); await p.fill('#f-name', 'Report App'); await p.click('button[value=save]'); await p.waitForSelector('.head h1');
+    await p.click('[data-tab=invite]'); await p.waitForSelector('#qr');
     const wa = await p.$eval('a[href^="https://wa.me/"]', a => a.href), tg = await p.$eval('a[href^="https://t.me/share/url"]', a => a.href);
-    assert.ok(decodeURIComponent(wa).includes('join.html#demo=1') && decodeURIComponent(tg).includes('join.html#demo=1'), 'share links carry the join link');
+    assert.ok(decodeURIComponent(wa).includes('join.html#s=') && decodeURIComponent(tg).includes('join.html#s='), 'share links carry the join link');
     console.log('share links ok');
+    const link = await p.$eval('.codebox', e => e.textContent);
+    const q = Object.fromEntries(link.split('#')[1].split('&').map(x => x.split('=')));
+    for (let i = 0; i < 3; i++) env.post({ action: 'pub.join', appId: decodeURIComponent(q.a), joinCode: decodeURIComponent(q.k), name: 'R' + i, email: 'r' + i + '@gmail.com', ms: 5000 });
+    await p.reload(); await p.waitForSelector('.hero');
     await p.click('[data-tab=apply]');
     await p.evaluate(() => { window.print = () => {}; });
     await p.click('[data-act=report]');
@@ -54,7 +62,7 @@ const base = 'http://localhost:8765/';
     assert.ok(/closed test report/.test(rep) && !/@gmail\.com/.test(rep), 'report has no emails');
     console.log('report rows:', await p.$$eval('#printArea .grid tbody tr', r => r.length));
     await p.emulateMedia({ media: 'screen' });
-    await p.close();
+    await ctx.close();
   }
 
   // 4. real sign-in against the fake Sheet: idle lock, update notice, waiting list

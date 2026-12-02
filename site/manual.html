@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>User manual · 12in14</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<script src="js/guard.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.man{max-width:820px}
+.man .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.man h1{font-size:34px}
+.man h2{font-size:24px;margin:34px 0 10px;scroll-margin-top:80px}
+.man h3{font-size:17px;margin:20px 0 6px}
+.man p,.man li{color:var(--muted);font-size:15px;line-height:1.65}
+.man b{color:var(--fg)}
+.man ul,.man ol{padding-left:22px}
+.man figure{margin:16px 0 22px}
+.man figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.man figure.phone img{max-width:360px;margin:0 auto}
+.man figcaption{font-size:13px;color:var(--faint);text-align:center;margin-top:6px}
+.man .k,.man code{font-family:var(--mono);font-size:.88em;background:var(--sunk);border-radius:6px;padding:1px 6px;color:var(--fg)}
+.man .tip,.man .warn{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:var(--fg)}
+.man .tip{background:var(--info-soft)} .man .warn{background:var(--warn-soft)}
+.man table{min-width:0;width:100%;font-size:14px;margin:8px 0 16px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.man th{background:var(--sunk)} .man td,.man th{padding:9px 12px;vertical-align:top}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;background:var(--surface);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.toc a{text-decoration:none;color:var(--fg);padding:5px 0;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--accent)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:9px 14px;text-decoration:none;font-weight:600;font-size:13px;box-shadow:var(--shadow)}
+@media (max-width:560px){.man h1{font-size:28px}.man table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="28" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.35 12.86A10.5 10.5 0 1 1 18.79 6.53" stroke="var(--accent-fg)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10.4 16.8l3.9 3.9 10.6-12.2" fill="none" stroke="var(--accent-fg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>12<span class="brand-in">in</span>14</b></a>
+  <nav><a href="setup.html">Setup</a><a href="manual.html">Manual</a><a href="dashboard.html">Dashboard</a></nav>
+</div></header>
+<main class="page"><article class="man">
+<div class="top"><div><p class="eyebrow" style="margin:0 0 6px">Version 2.0.0 · December 2026</p><h1>12in14 user manual</h1></div>
+<a class="btn primary" href="12in14-User-Manual.pdf" download>Download PDF</a></div>
+<p>How to get your Android app through Google Play's rule of 12 testers for 14 days, using 12in14. Prefer reading offline? <a href="12in14-User-Manual.pdf">Open the PDF</a>.</p>
+<section class="msec">
+<h2 id="contents">Contents</h2>
+<div class="toc">
+<a href="#s1">1. What 12in14 does</a><a href="#s2">2. Before you start</a><a href="#s3">3. Set up your Sheet</a><a href="#s4">4. Open your dashboard</a><a href="#s5">5. Add your app</a><a href="#s6">6. The Overview page</a><a href="#s7">7. Invite testers</a><a href="#s8">8. Manage testers</a><a href="#s9">9. Feedback</a><a href="#s10">10. Apply for production</a><a href="#s11">11. What testers see</a><a href="#s12">12. Security tab and sign-in log</a><a href="#s13">13. Two-step sign-in</a><a href="#s14">14. Updates and the genuine-code check</a><a href="#s15">15. Troubleshooting</a><a href="#s16">16. Privacy, risks and limits</a>
+</div>
+
+<h2 id="s1">1. What 12in14 does</h2>
+<p>Google Play requires personal developer accounts created after 13 November 2023 to run a <b>closed test with at least 12 testers opted in for 14 days in a row</b> before the app can be published to production.</p>
+<p>12in14 helps you organise that test:</p>
+<ul>
+<li><b>Testers</b> get one join link or QR code with every step, their own page with a 14-day streak, a daily one-tap check-in and a feedback form.</li>
+<li><b>You</b> get a dashboard with your progress to 12, the earliest day you can apply, who to follow up with, and drafts for Google's production questions.</li>
+<li><b>Your data stays yours.</b> It is stored in a Google Sheet in your own Google account. 12in14 has no server and no sign-up.</li>
+</ul>
+<div class="warn">12in14 is not made by Google. Google cannot tell outside tools who opted in, so tester counts depend on what testers report and what you confirm. Always check the real numbers in Play Console.</div>
+
+</section>
+
+<section class="msec">
+<h2 id="s2">2. Before you start</h2>
+<ul>
+<li>A Google account. Reminder emails are sent from its Gmail, so use the account you want testers to see.</li>
+<li>A Google Play Console account with your app and a <b>closed testing track</b> (Play Console, Test and release, Testing, Closed testing).</li>
+<li>About 3 minutes for the one-time setup.</li>
+<li>A current version of Chrome, Edge, Firefox or Safari.</li>
+</ul>
+
+<h2 id="s3">3. Set up your Sheet</h2>
+<p>Open the <b>Setup</b> page on the 12in14 website and follow its three steps.</p>
+<ol>
+<li><b>Make your copy.</b> Click <span class="k">Make my copy</span>, then <span class="k">Make a copy</span>. A 12in14 Sheet with the script inside is added to your Google Drive. If the button isn't available, use <b>Set up by hand</b> on the same page: create a new Sheet, open Extensions, then Apps Script, and paste the code from the Setup page.</li>
+<li><b>Click Set up and allow access.</b> In your copy, open the <span class="k">12in14</span> menu, then <span class="k">Set up / open my dashboard</span>. Google asks for permission. Because this is your own copy of the script, Google shows "Google hasn't verified this app". Click <span class="k">Advanced</span>, then <span class="k">Go to 12in14 (unsafe)</span>, then <span class="k">Allow</span>.</li>
+<li><b>Deploy, choose a password and open your dashboard.</b> The setup window walks you through deploying the web app and choosing a dashboard password.</li>
+</ol>
+<p>The script can only edit this Sheet, send email as you, and run once a day. It cannot read your other files or emails.</p>
+<figure><img src="manual/setup.jpg" style="max-height:62mm"><figcaption>The Setup page</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s4">4. Open your dashboard</h2>
+<p>The setup window opens your dashboard with a <b>connection code</b> (it starts with <code>TT1.</code>). Enter your <b>dashboard password</b> to unlock it.</p>
+<ul>
+<li>You need both the connection code and the password. Your password never leaves your device.</li>
+<li>The first time a device signs in, you also enter a 6-digit code. See section 13.</li>
+<li><b>Keep me signed in</b> is off by default. Turn it on only on your own device with a screen lock. It lasts up to 7 days.</li>
+<li>The dashboard locks after 15 minutes without use, unless you chose Keep me signed in.</li>
+</ul>
+<div class="tip">Lost your connection code? Open your Sheet, then <span class="k">12in14</span>, then <span class="k">Set up / open my dashboard</span>. Forgot your password? Use <span class="k">Change dashboard password</span> in the same menu. No data is lost.</div>
+<figure><img src="manual/connect.jpg" loading="lazy" alt=""><figcaption>Connecting the dashboard to your Sheet</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s5">5. Add your app</h2>
+<p>Click <span class="k">+ New app</span> in the left menu (or <span class="k">Add an app</span> on a new dashboard). Fill in:</p>
+<table><tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>App name</td><td>The name testers will see.</td></tr>
+<tr><td>Package name</td><td>For example <code>com.example.myapp</code>, from Play Console.</td></tr>
+<tr><td>Tester goal</td><td>12 is the minimum. 15 to 20 is safer, because some people drop out.</td></tr>
+<tr><td>Opt-in and Play Store links</td><td>The links from your closed testing track, so testers can join in one tap.</td></tr>
+<tr><td>Google Group (optional)</td><td>If testers join through a Google Group.</td></tr>
+<tr><td>Note for testers (optional)</td><td>What you want them to try.</td></tr>
+<tr><td>Waiting list</td><td>On by default. People who sign up after the goal is reached wait, and the next one is moved in when someone leaves.</td></tr>
+</table>
+<p>You can change these any time with <span class="k">Edit app</span>.</p>
+<figure><img src="manual/editapp.jpg" loading="lazy" alt=""><figcaption>Editing an app</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s6">6. The Overview page</h2>
+<p>The left menu has Overview, Testers, Feedback, Invite and Apply for production. On phones these appear as tabs.</p>
+<ul>
+<li><b>Headline card:</b> how many testers are opted in, what is needed next, the earliest day you can apply, and counts of testers who finished, signed up or left.</li>
+<li><b>14-day streaks:</b> one row per tester, one square per day. A dot means the tester checked in that day. Twelve full rows means you can apply.</li>
+<li><b>Today:</b> who to follow up with, who went quiet, opt-ins to confirm and new feedback, with buttons to copy messages.</li>
+<li><b>Launch checklist:</b> the steps Google Play expects, in order. Tick them as you go.</li>
+</ul>
+<figure><img src="manual/overview.jpg" loading="lazy" alt=""><figcaption>The Overview page</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s7">7. Invite testers</h2>
+<p>Open <b>Invite</b> to share your test:</p>
+<ul>
+<li><b>Join link:</b> copy it and share it anywhere. Anyone with the link can sign up.</li>
+<li><b>QR code:</b> for posters, slides or group chats.</li>
+<li><b>Invite message:</b> a ready-written message, with <b>WhatsApp</b> and <b>Telegram</b> share buttons.</li>
+<li><b>Email invites:</b> send the link to a list of addresses from your own Gmail.</li>
+<li><b>Where to find testers:</b> ideas such as friends, colleagues and tester-exchange groups.</li>
+</ul>
+<div class="tip">If a join link is shared somewhere you don't want, use <span class="k">Make a new link</span> on the Invite page. Existing testers are not affected.</div>
+<figure><img src="manual/invite.jpg" loading="lazy" alt=""><figcaption>The Invite page</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s8">8. Manage testers</h2>
+<p>Open <b>Testers</b> to see everyone in the test. Use the chips at the top to filter.</p>
+<table><tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>Signed up</td><td>Joined on 12in14 but hasn't opted in on Google Play yet.</td></tr>
+<tr><td>Opted in</td><td>Says they opted in. Their 14 days are counting.</td></tr>
+<tr><td>14 days done</td><td>Has completed 14 days in a row.</td></tr>
+<tr><td>Waiting</td><td>On the waiting list because the goal is reached.</td></tr>
+<tr><td>Left</td><td>Left the test.</td></tr></table>
+<ul>
+<li><b>Confirmed:</b> tick it after checking the tester count in Play Console.</li>
+<li><b>Nudge:</b> copy a friendly reminder for testers who haven't checked in.</li>
+<li><b>Copy emails for Play Console</b> and <b>Paste a list</b> help when you add testers by email list.</li>
+<li><span class="k">+ Add tester</span> adds someone by hand.</li>
+</ul>
+<figure><img src="manual/testers.jpg" loading="lazy" alt=""><figcaption>The Testers page</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s9">9. Feedback</h2>
+<p>Testers send bugs, ideas and praise from their page. They appear under <b>Feedback</b> and in the feedback tab of your Sheet. Mark items done as you act on them. Google asks what you changed because of testing, so this list helps with your application.</p>
+<figure><img src="manual/feedback.jpg" loading="lazy" alt=""><figcaption>Feedback from testers</figcaption></figure>
+
+<h2 id="s10">10. Apply for production</h2>
+<ul>
+<li><b>Test report:</b> a one-page summary of your test (testers, dates, check-ins, feedback) with no email addresses. Print it or save it as a PDF.</li>
+<li><b>Draft your application:</b> Google's production questions with space for your answers. They are saved as you type. Paste them into Play Console when you apply.</li>
+</ul>
+<figure><img src="manual/apply.jpg" loading="lazy" alt=""><figcaption>The Apply for production page</figcaption></figure>
+<p>When 12 testers have each completed 14 days, the dashboard says you can apply. In Play Console, go to Dashboard, then Apply for production. Keep testers opted in until Google replies.</p>
+</section>
+
+<section class="msec">
+<h2 id="s11">11. What testers see</h2>
+<p>The join link opens a page that explains the test in three steps:</p>
+<ol>
+<li><b>Sign up</b> with a name and email. They get their own personal link by email.</li>
+<li><b>Opt in and install</b> on Google Play, using the same Gmail as their phone.</li>
+<li><b>Stay for 14 days</b>, open the app now and then, and check in on their page.</li>
+</ol>
+<p>On their page testers can check in, send feedback, add calendar reminders, turn daily emails on or off, get a new personal link, or delete their data. The page is available in English, Hindi, Spanish, Portuguese and Indonesian.</p>
+<figure class="phone"><img src="manual/join.jpg" loading="lazy" alt=""><figcaption>The tester join page on a phone</figcaption></figure>
+</section>
+
+<section class="msec">
+<h2 id="s12">12. Security tab and sign-in log</h2>
+<p>Your Sheet has a <b>Security</b> tab with switches you control:</p>
+<table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+<tr><td>12in14 is ON (master switch)</td><td>TRUE</td><td>FALSE switches everything off. The website shows a "paused" message. Data stays.</td></tr>
+<tr><td>Block all new devices</td><td>FALSE</td><td>TRUE stops unapproved devices from signing in. Turned on by itself after 10 wrong codes in an hour.</td></tr>
+<tr><td>Email me: sign-in codes</td><td>TRUE</td><td>Always on.</td></tr>
+<tr><td>Email me: new devices blocked</td><td>TRUE</td><td>Alert when devices are blocked.</td></tr>
+<tr><td>Email me: repeated wrong passwords</td><td>TRUE</td><td>Alert after repeated wrong passwords.</td></tr>
+<tr><td>Email me: new device approved</td><td>FALSE</td><td>Optional.</td></tr>
+<tr><td>Email me: every successful sign-in</td><td>FALSE</td><td>Optional.</td></tr>
+<tr><td>Email me: daily tester update</td><td>FALSE</td><td>Optional daily summary.</td></tr>
+<tr><td>Email me: app ready to apply</td><td>TRUE</td><td>Sent once when 12 testers finish 14 days.</td></tr>
+<tr><td>Email me: before tester data is deleted</td><td>TRUE</td><td>Warning 7 days before automatic deletion.</td></tr>
+<tr><td>Delete tester data after (days)</td><td>180</td><td>Days without activity before tester data is deleted. 0 keeps it.</td></tr></table>
+<p>Below the settings is a list of <b>devices</b>. Set <b>Blocked</b> to TRUE to block one, or <b>Approved</b> to FALSE to make it enter a code again. A device is blocked by itself after 5 wrong codes.</p>
+<p>The <b>Sign-in log</b> tab records every sign-in, success or failure, and every change made from the dashboard, with the time, device, and the IP address and location the browser reported. These can be faked, so treat them as hints, not proof.</p>
+</section>
+
+<section class="msec">
+<h2 id="s13">13. Two-step sign-in</h2>
+<p>A device signing in for the first time needs a 6-digit code as well as the password.</p>
+<ul>
+<li><b>Email code (default):</b> sent to your Gmail, valid for 10 minutes. If it doesn't arrive, check spam, or open <span class="k">12in14</span>, then <span class="k">Show sign-in code</span> in your Sheet.</li>
+<li><b>Authenticator app (optional):</b> in your Sheet, open <span class="k">12in14</span>, then <span class="k">Two-step sign-in</span>, and scan the QR code with an app such as Google Authenticator. Each code works once.</li>
+<li><b>Lost your phone?</b> On the code screen choose <span class="k">Email me a code instead</span>. You can switch back to email codes in the same menu.</li>
+</ul>
+<div class="tip">If you think your connection code or password leaked, use <span class="k">Make a new admin key</span> or <span class="k">Change dashboard password</span> in the Sheet's menu. Both sign out every device.</div>
+
+<h2 id="s14">14. Updates and the genuine-code check</h2>
+<p>When a new version is out, your dashboard shows <b>Update available</b>. The <b>Updating</b> section of the Setup page lists the steps. It takes about a minute and keeps your data.</p>
+<p>To check that your script hasn't been changed, paste it into <b>Check that your script is genuine</b> on the Setup page. It compares it with the official fingerprint for each release, in your browser.</p>
+</section>
+
+<section class="msec">
+<h2 id="s15">15. Troubleshooting</h2>
+<table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Forgot dashboard password</td><td>Sheet, then 12in14, then Change dashboard password.</td></tr>
+<tr><td>Lost connection code</td><td>Sheet, then 12in14, then Set up / open my dashboard.</td></tr>
+<tr><td>Sign-in code email missing</td><td>Check spam, or Sheet, then 12in14, then Show sign-in code.</td></tr>
+<tr><td>Lost authenticator phone</td><td>Choose "Email me a code instead".</td></tr>
+<tr><td>"12in14 is paused" message</td><td>Set "12in14 is ON" to TRUE in the Security tab.</td></tr>
+<tr><td>Device blocked</td><td>Set its Blocked flag to FALSE, and "Block all new devices" to FALSE, in the Security tab.</td></tr>
+<tr><td>"Update available" notice</td><td>Follow the Updating steps on the Setup page.</td></tr>
+<tr><td>Emails stopped</td><td>Gmail allows about 100 script emails a day on personal accounts. They resume the next day.</td></tr>
+<tr><td>Tester lost their link</td><td>Ask them to open the join link again and use the option to get their link by email.</td></tr>
+<tr><td>Lost Google account</td><td>Only Google can restore it. The Sheet can't be reached without it.</td></tr></table>
+
+<h2 id="s16">16. Privacy, risks and limits</h2>
+<ul>
+<li>Your testers' data lives in your Sheet. You are responsible for it under data protection laws such as the GDPR and India's DPDP Act 2023. Invite only people who agreed to test, and only people aged 18 or over.</li>
+<li>Tester data is deleted automatically after 180 days without activity, unless you change this.</li>
+<li>Google alone decides whether your app is approved. 12in14 can't guarantee any outcome.</li>
+<li>No software is perfectly secure. Protect your Google account with a strong password and 2-Step Verification.</li>
+</ul>
+<p>Read the full <b>Terms, disclaimer and risks</b> and <b>Privacy policy</b> at <a href="https://sanket-manohar.github.io/12in14/terms.html">sanket-manohar.github.io/12in14/terms.html</a> and <a href="https://sanket-manohar.github.io/12in14/privacy.html">/privacy.html</a>.</p>
+<p>Questions and bug reports: <a href="https://github.com/sanket-manohar/12in14/issues">github.com/sanket-manohar/12in14/issues</a>. More from the developer: <a href="https://sanketmanohar.com">sanketmanohar.com</a>.</p>
+<p style="margin-top:18pt;font-size:8.5pt;color:#5f6368">12in14 is not affiliated with or endorsed by Google. Google Play and Google Sheets are trademarks of Google LLC. © 2026 Sanket Santosh Vidya Manohar. Released under the MIT License.</p>
+</section>
+</article></main>
+<a class="totop" href="#contents">Contents ↑</a>
+
+<footer><div class="in"><span>12in14 by <a href="https://sanketmanohar.com" rel="noopener">Sanket Santosh Vidya Manohar</a>. Free and open source on <a href="https://github.com/sanket-manohar/12in14" rel="noopener">GitHub</a>. Not affiliated with Google. Google Play is a trademark of Google LLC.</span><span><a href="manual.html">User manual</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html#risks">Risks</a></span></div></footer>
+</body>
+</html>

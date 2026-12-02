@@ -1,4 +1,4 @@
-/* Developer dashboard. Talks only to the developer's own Google Sheet (or the demo store in this browser). */
+/* Developer dashboard. Talks only to the developer's own Google Sheet . */
 (function () {
   'use strict';
   var U = window.U, esc = U.esc, NEED = 12, DAYS = 14;
@@ -13,7 +13,7 @@
   function tStatus(t) { if (t.status === 'waiting') return 'waiting'; if (t.status === 'dropped') return 'dropped'; if (t.status === 'optedin') return t.days >= DAYS ? 'qualified' : 'optedin'; return 'joined'; }
   function siteBase() { return location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, ''); }
   function joinLink(app) {
-    return siteBase() + 'join.html#' + (conn.demo ? 'demo=1' : 's=' + U.b64e(conn.url)) + '&a=' + encodeURIComponent(app.id) + '&k=' + encodeURIComponent(app.joinCode);
+    return siteBase() + 'join.html#s=' + U.b64e(conn.url) + '&a=' + encodeURIComponent(app.id) + '&k=' + encodeURIComponent(app.joinCode);
   }
 
   /* ---------- boot ---------- */
@@ -31,7 +31,6 @@
     U.initDlg();
     U.store.del('tt-conn'); // old, unencrypted format
     var h = U.hashParams();
-    if (h.demo) { conn = { demo: true }; if (!U.demoRaw().apps.length) seedDemo(); return start(); }
     if (!U.auth.supported()) { root.innerHTML = '<div class="page narrow"><div class="panel empty"><h2>This browser is too old</h2><p>Open the dashboard in a current version of Chrome, Edge, Firefox or Safari.</p></div></div>'; return; }
     if (h.c) {
       var c = U.parseConnection(h.c);
@@ -51,7 +50,7 @@
   }
   function start() {
     U.$('#disconnect').hidden = false;
-    U.$('#disconnect').textContent = conn.demo ? 'Leave demo' : 'Sign out';
+    U.$('#disconnect').textContent = 'Sign out';
     idle.arm();
     loadAll();
   }
@@ -65,7 +64,7 @@
     last: Date.now(), timer: null, warned: false,
     arm: function () {
       this.stop();
-      if (!conn || conn.demo || conn.remembered) return;
+      if (!conn || conn.remembered) return;
       var self = this; this.last = Date.now(); this.warned = false;
       this.timer = setInterval(function () { self.tick(); }, 15000);
     },
@@ -100,7 +99,6 @@
       (err ? '<div class="note"><b>That didn\'t work.</b> ' + esc(err) + '</div>' : '') +
       '<form id="connForm" class="panel" style="display:flex;flex-direction:column;gap:12px">' + U.field('connCode', 'Connection code', '', { ph: 'TT1.eyJ1Ijoi…', hint: 'Starts with TT1.', auto: 'off' }) +
       '<div class="row"><button class="btn primary" type="submit">Next</button><a class="btn ghost" href="setup.html">I don\'t have a Sheet yet</a></div></form>' +
-      '<div class="panel row" style="justify-content:space-between"><div><b>Just looking?</b><div style="color:var(--muted);font-size:13px">Try the dashboard with example data saved in this browser.</div></div><a class="btn" href="dashboard.html#demo">Open the demo</a></div>' +
       '</div></div>';
     U.$('#connForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -227,7 +225,6 @@
 
   U.$('#disconnect').addEventListener('click', function (e) {
     e.preventDefault();
-    if (conn && conn.demo) { location.href = 'dashboard.html'; return; }
     U.openDlg('<h3>Sign out?</h3><p style="margin:0;color:var(--muted)">"Sign out" asks for your password next time. "Forget this Sheet" also removes the saved connection from this browser.</p><div class="actions"><button type="button" class="btn danger" data-dlgdel="1">Forget this Sheet</button><div class="row"><button type="button" class="btn" data-dlgcancel="1">Cancel</button><button class="btn primary" value="ok">Sign out</button></div></div>',
       function (btn) { signOut(btn === 'delete'); });
   });
@@ -275,10 +272,10 @@
       (apps.map(function (a) { return '<button class="appbtn" data-app="' + esc(a.id) + '" aria-current="' + (a.id === current) + '"><span class="ico">' + esc((a.name || '?').charAt(0).toUpperCase()) + '</span><span class="nm">' + esc(a.name) + '</span><span class="ct">' + a.summary.active + '/' + NEED + '</span></button>'; }).join('') || '<div style="color:var(--faint);font-size:13px;padding:4px 8px">No apps yet</div>') +
       '</div><button class="btn ghost" data-act="newapp" style="margin-top:6px;width:100%;justify-content:flex-start">+ New app</button></div>' +
       '<div class="rule-card"><strong>Google Play rule</strong><br>Personal developer accounts created after 13 Nov 2023 need a closed test with <strong>12 or more testers opted in for 14 days in a row</strong> before applying for production.</div></aside>';
-    var banner = conn.demo ? '<div class="banner"><b>Demo mode.</b> Example data saved in this browser only. <a href="setup.html">Set up your own Sheet</a> to use it for real.</div>' : '';
+    var banner = '';
     // quiet, dismissible notices: an outdated Sheet script, and tester data due for automatic deletion
     var latest = CFG.latestVersion, have = overview && overview.scriptVersion;
-    if (!conn.demo && latest && have !== latest && U.store.get('tt-hide-update', '') !== latest)
+    if (latest && have !== latest && U.store.get('tt-hide-update', '') !== latest)
       banner += '<div class="banner" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>Update available.</b> Your Sheet runs 12in14 ' + esc(have || '1.x') + '. Version ' + esc(latest) + ' is out. It takes about a minute and keeps all your data. <a href="setup.html#update" target="_blank" rel="noopener">How to update</a></span><button class="btn sm ghost" data-act="hideupdate" type="button">Hide</button></div>';
     var curApp = overview && overview.apps.filter(function (a) { return a.id === current; })[0];
     if (curApp && curApp.purgeOn && U.diff(overview.today, curApp.purgeOn) <= 30)
@@ -563,31 +560,6 @@
         if (!list.length) { U.toast('Paste at least one email'); return false; }
         return U.api(conn, { action: 'admin.addTesters', appId: current, list: list, source: U.val('b-source') }).then(function (r) { U.toast(r.added + ' tester' + (r.added === 1 ? '' : 's') + ' added'); return loadAll(); }, function (e) { U.toast(U.errMsg(e)); return false; });
       });
-  }
-
-  /* ---------- demo seed ---------- */
-  function seedDemo() {
-    var t = U.today(), d = function (n) { return U.addDays(t, -n); };
-    var now = new Date().toISOString();
-    var id = function () { return Math.random().toString(36).slice(2, 12); };
-    var app = { id: 'demoapp', name: 'Budget Buddy (example)', packageName: 'com.example.budgetbuddy', optInUrl: 'https://play.google.com/apps/testing/com.example.budgetbuddy', playUrl: 'https://play.google.com/store/apps/details?id=com.example.budgetbuddy', groupEmail: 'budgetbuddy-testers@googlegroups.com', groupUrl: '', joinCode: 'demo-join-code', target: 15, stage: 'testing', steps: { track: true, build: true, list: true, link: true }, prep: {}, devNote: 'Try adding an expense and a monthly budget. Tell me anything confusing!', readyNotified: false, createdAt: now, updatedAt: now };
-    var people = [['Priya', 'friend', 13], ['Rahul', 'friend', 13], ['Ananya', 'colleague', 12], ['Vikram', 'exchange', 12], ['Meera', 'friend', 11], ['Arjun', 'community', 11], ['Kavya', 'exchange', 10], ['Rohan', 'colleague', 9], ['Sneha', 'friend', 6]];
-    var testers = [], checkins = [];
-    people.forEach(function (p, i) {
-      var tid = id();
-      testers.push({ id: tid, appId: app.id, token: 'demo-token-' + i, name: p[0] + ' (example)', email: p[0].toLowerCase() + '.example@gmail.com', status: 'optedin', confirmed: i < 6, source: p[1], device: '', joinedAt: d(p[2] + 1), optInDate: d(p[2]), droppedDate: '', emailReminders: i % 2 === 0, notes: '', theirApp: p[1] === 'exchange' ? (i === 3 ? 'Habit Hero' : 'Quick Notes') : '', iTestTheirs: i === 3, createdAt: now });
-      for (var k = 0; k <= p[2]; k++) if ((k * 7 + i * 3) % 10 < (i === 7 ? 3 : 7)) checkins.push({ id: id(), appId: app.id, testerId: tid, date: d(p[2] - k), at: now, note: '' });
-    });
-    var dev = id();
-    testers.push({ id: dev, appId: app.id, token: 'demo-token-dev', name: 'Dev (example)', email: 'dev.example@gmail.com', status: 'dropped', source: 'community', joinedAt: d(13), optInDate: d(12), droppedDate: d(6), createdAt: now });
-    testers.push({ id: id(), appId: app.id, token: 'demo-token-isha', name: 'Isha (example)', email: 'isha.example@gmail.com', status: 'joined', source: 'join page', joinedAt: d(3), createdAt: now });
-    testers.push({ id: id(), appId: app.id, token: 'demo-token-kabir', name: 'Kabir (example)', email: 'kabir.example@gmail.com', status: 'joined', source: 'exchange', joinedAt: d(1), createdAt: now });
-    var feedback = [
-      { id: id(), appId: app.id, testerId: testers[0].id, name: 'Priya (example)', type: 'bug', text: 'The app crashed when I rotated the phone on the Add expense screen.', resolved: false, at: d(2) + 'T10:00:00Z' },
-      { id: id(), appId: app.id, testerId: testers[2].id, name: 'Ananya (example)', type: 'idea', text: 'Could you add a dark mode? I use it at night.', resolved: false, at: d(4) + 'T10:00:00Z' },
-      { id: id(), appId: app.id, testerId: testers[4].id, name: 'Meera (example)', type: 'praise', text: 'The monthly chart is really clear. Love it.', resolved: true, at: d(6) + 'T10:00:00Z' }
-    ];
-    U.demoWrite({ apps: [app], testers: testers, checkins: checkins, feedback: feedback });
   }
 
   /* ---------- events ---------- */

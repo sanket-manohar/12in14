@@ -1,5 +1,5 @@
 // Builds the single Code.gs file developers paste into their Google Sheet,
-// and copies the shared core logic into the website for demo mode.
+// and writes the public site settings.
 // Run: node tools/build.js
 const fs = require('fs');
 const path = require('path');
@@ -24,7 +24,6 @@ const qr = fs.readFileSync(path.join(root, 'site/js/vendor/qrcode.js'), 'utf8');
 const out = header + core + '\n' + sheets + '\n\n/* ---- qrcode-generator by Kazuhiko Arase (MIT licence) ---- */\n' + qr;
 fs.writeFileSync(path.join(root, 'backend/Code.gs'), out);
 fs.writeFileSync(path.join(root, 'site/apps-script/Code.gs'), out);
-fs.copyFileSync(path.join(root, 'backend/core.js'), path.join(root, 'site/js/core.js'));
 // public site settings (the template link is meant to be shared)
 const tpl = cfg.templateUrl || '';
 if (tpl && !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(tpl)) throw new Error('templateUrl must look like https://docs.google.com/spreadsheets/d/<id>/copy');

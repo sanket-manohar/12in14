@@ -17,8 +17,7 @@
   /* ---------- setup ---------- */
   function boot() {
     U.initDlg();
-    if (h.demo) conn = { demo: true };
-    else if (h.s) { try { var u = U.b64d(h.s); if (U.validScriptUrl(u)) conn = { url: u }; } catch (e) {} }
+    if (h.s) { try { var u = U.b64d(h.s); if (U.validScriptUrl(u)) conn = { url: u }; } catch (e) {} }
     langPicker();
     if (!conn || !appId || !joinCode) return fatal(P('incomplete'), P('incompleteT'));
     var tkKey = 'tt-token-' + appId;
@@ -29,7 +28,7 @@
     } else token = U.store.get(tkKey, null);
     if (token) loadMe(); else loadJoin();
   }
-  function baseHash() { return (conn.demo ? 'demo=1' : 's=' + h.s) + '&a=' + encodeURIComponent(appId) + '&k=' + encodeURIComponent(joinCode); }
+  function baseHash() { return 's=' + h.s + '&a=' + encodeURIComponent(appId) + '&k=' + encodeURIComponent(joinCode); }
   function personalLink() { return location.href.replace(/#.*$/, '') + '#' + baseHash() + '&t=' + encodeURIComponent(token); }
   function langPicker() {
     var foot = U.$('#langFoot'); if (!foot) return;

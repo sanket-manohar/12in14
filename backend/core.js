@@ -3,7 +3,7 @@
  *
  * This one file runs in two places:
  *   1. Inside each developer's Google Sheet (Apps Script), bundled into Code.gs.
- *   2. In the browser, for demo mode, on top of localStorage.
+ *   2. In tests, on top of an in-memory store.
  *
  * It never touches storage directly. It talks to a `ctx` object:
  *   ctx.store.all(table)               -> array of row objects
@@ -16,7 +16,7 @@
  *   ctx.secret()                       -> 256-bit random secret, base64url (for keys and links)
  *   ctx.adminKey                       -> the developer's secret key
  *   ctx.siteUrl                        -> base URL of the website (for links in emails), or ""
- *   ctx.sendMail(to, subject, text, html) -> optional; absent in demo mode
+ *   ctx.sendMail(to, subject, text, html) -> optional; absent in tests
  *   ctx.rate(key, max, seconds)        -> optional; false once `key` was used `max` times in `seconds`
  *   ctx.retainDays                     -> optional; days without activity before tester data is deleted (0 = keep)
  */
@@ -310,7 +310,7 @@ var TT = (function () {
   A['admin.emailInvites'] = function (ctx, req) {
     requireAdmin(ctx, req);
     var app = find(ctx, 'apps', req.appId); if (!app) fail('not_found', 'App not found.');
-    if (!ctx.sendMail || !ctx.siteUrl) fail('invalid', 'Email is not available in demo mode.');
+    if (!ctx.sendMail || !ctx.siteUrl) fail('invalid', 'Email is not available.');
     var sent = 0, skipped = 0;
     where(ctx, 'testers', function (t) { return t.appId === app.id && t.status === 'joined' && t.email; }).forEach(function (t) {
       if (t.invitedEmailAt && !req.again) { skipped++; return; }

@@ -56,7 +56,7 @@
   };
 
   /* ---------- connection ---------- */
-  // A connection is {url, key} for a real Google Sheet, or {demo:true}.
+  // A connection is {url, key} for the developer's Google Sheet.
   var SCRIPT_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/\s?#]+|macros)\/s\/[A-Za-z0-9_-]+\/exec$/;
   U.validScriptUrl = function (u) { return SCRIPT_RE.test(u || ''); };
   U.parseConnection = function (codeStr) {
@@ -66,43 +66,11 @@
     return null;
   };
 
-  /* ---------- demo backend: the same core logic, stored in this browser ---------- */
-  var DEMO_KEY = 'tt-demo-db';
-  function demoCtx() {
-    var db = U.store.get(DEMO_KEY, null) || { apps: [], testers: [], checkins: [], feedback: [] };
-    var save = function () { U.store.set(DEMO_KEY, db); };
-    return {
-      store: {
-        all: function (t) { return (db[t] || []).slice(); },
-        insert: function (t, row) { (db[t] = db[t] || []).push(JSON.parse(JSON.stringify(row))); save(); },
-        update: function (t, id, patch) { (db[t] || []).forEach(function (r) { if (r.id === id) Object.keys(patch).forEach(function (k) { r[k] = patch[k]; }); }); save(); },
-        removeWhere: function (t, fn) { db[t] = (db[t] || []).filter(function (r) { return !fn(r); }); save(); }
-      },
-      today: U.today,
-      now: function () { return new Date().toISOString(); },
-      uuid: function () { return (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); },
-      secret: function () { var a = new Uint8Array(32); crypto.getRandomValues(a); return U.bytesToB64u(a); },
-      adminKey: 'demo',
-      siteUrl: '', scriptUrl: ''
-    };
-  }
-  U.resetDemo = function () { U.store.del(DEMO_KEY); };
-  U.demoRaw = function () { return U.store.get(DEMO_KEY, null) || { apps: [], testers: [], checkins: [], feedback: [] }; };
-  U.demoWrite = function (db) { U.store.set(DEMO_KEY, db); };
-
   /* ---------- API client ---------- */
-  // conn: {demo:true} | {url, key}. Admin calls add the key automatically.
+  // conn: {url, key}. Admin calls add the key automatically.
   U.api = function (conn, req) {
     req = Object.assign({}, req);
-    if (/^admin\./.test(req.action)) req.adminKey = conn.demo ? 'demo' : conn.key;
-    if (conn.demo) {
-      return new Promise(function (resolve, reject) {
-        setTimeout(function () {
-          var r = w.TT.handle(demoCtx(), JSON.parse(JSON.stringify(req)));
-          if (r.ok) resolve(r.data); else reject(r.error);
-        }, 120);
-      });
-    }
+    if (/^admin\./.test(req.action)) req.adminKey = conn.key;
     if (!U.validScriptUrl(conn.url)) return Promise.reject({ code: 'invalid', message: 'The connection is not set up correctly.' });
     if (/^admin\./.test(req.action)) {
       if (!conn.signKey) return Promise.reject({ code: 'unauthorized', message: 'Please sign in again.' });

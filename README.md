@@ -2,8 +2,7 @@
 
 <p align="center">
   <a href="https://sanket-manohar.github.io/12in14/"><b>Open 12in14</b></a> ·
-  <a href="https://sanket-manohar.github.io/12in14/dashboard.html#demo">Try the demo</a> ·
-  <a href="site/12in14-User-Manual.pdf">User manual (PDF)</a> ·
+  <a href="https://sanket-manohar.github.io/12in14/manual.html">User manual</a> ·
   <a href="https://github.com/sanket-manohar/12in14">GitHub</a>
 </p>
 
@@ -21,7 +20,7 @@ New personal Google Play developer accounts must run a closed test with **at lea
 2. In the Sheet, choose a dashboard password and open your dashboard.
 3. Add your app, share the join link, and watch your testers' 14 days fill up.
 
-The [user manual](site/12in14-User-Manual.pdf) explains every screen.
+The [user manual](https://sanket-manohar.github.io/12in14/manual.html) explains every screen. It is also available as a [PDF](site/12in14-User-Manual.pdf).
 
 ## Host your own copy
 

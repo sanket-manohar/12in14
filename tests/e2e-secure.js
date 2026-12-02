@@ -1,4 +1,4 @@
-// Browser test of the real (non-demo) sign-in path. Google's servers are replaced by the
+// Browser test of the real sign-in path. Google's servers are replaced by the
 // fake Apps Script environment, wired in through Playwright request routing.
 // Needs a static server on :8765 serving site/. Run: node tests/e2e-secure.js
 const { chromium } = require('playwright');
